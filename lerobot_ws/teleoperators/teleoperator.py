@@ -291,6 +291,7 @@ class CRXTwistKeyboardTeleop(KeyboardTeleop):
             "-p", "speed:=0.05", 
             "-p", "turn:=0.1", 
             "-r", "cmd_vel:=/twist_keyboard/cmd_vel",
+            "-r", "gripper_trajectory:=/twist_keyboard/gripper_joint_trajectory"
         ]
         self.process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         

@@ -3,6 +3,9 @@ from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory
 from sensor_msgs.msg import JointState
 
+JOINT = ["J1", "J2", "J3", "J4", "J6"]
+GRIPPER_JOINT = "finger_joint"
+
 
 class ServoToJointBridge(Node):
     def __init__(self):
@@ -37,8 +40,18 @@ class ServoToJointBridge(Node):
             return
 
         point = msg.points[0]
+        
+        if msg.joint_names:
+            joint_name = msg.joint_names
+        else:
+            joint_name = JOINT
+            
+        if self.gripper_msg.joint_names:
+            gripper_joint_name = self.gripper_msg.joint_names
+        else:
+            gripper_joint_name = GRIPPER_JOINT
 
-        if len(msg.joint_names) != len(point.positions):
+        if len(joint_name) != len(point.positions):
             self.get_logger().error(
                 "Joint names and positions length mismatch."
             )
@@ -50,7 +63,7 @@ class ServoToJointBridge(Node):
         command.header.stamp = self.get_clock().now().to_msg()
         
         if self.gripper_msg is not None:
-            command.name = list(msg.joint_names + self.gripper_msg.joint_names)
+            command.name = list(joint_name + gripper_joint_name)
             command.position = list(point.positions + self.gripper_msg.points[0].positions)
 
             # Isaac Simへ送信
