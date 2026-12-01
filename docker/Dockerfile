@@ -73,6 +73,7 @@ RUN echo "source /root/miniconda3/etc/profile.d/conda.sh" >> ~/.bashrc
 COPY build.sh .
 COPY install.sh .
 
+RUN echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> ~/.bashrc
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 RUN echo "source ~/fanuc_ws/install/setup.bash" >> ~/.bashrc
 RUN echo "source ~/moveit_ws/install/setup.bash" >> ~/.bashrc
