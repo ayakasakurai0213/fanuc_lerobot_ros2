@@ -3,7 +3,7 @@ from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory
 from sensor_msgs.msg import JointState
 
-JOINT = ["J1", "J2", "J3", "J4", "J6"]
+JOINT = ["J1", "J2", "J3", "J4", "J5", "J6"]
 GRIPPER_JOINT = "finger_joint"
 
 
@@ -41,12 +41,12 @@ class ServoToJointBridge(Node):
 
         point = msg.points[0]
         
-        if msg.joint_names:
+        if msg is not None and msg.joint_names:
             joint_name = msg.joint_names
         else:
             joint_name = JOINT
             
-        if self.gripper_msg.joint_names:
+        if self.gripper_msg is not None and self.gripper_msg.joint_names:
             gripper_joint_name = self.gripper_msg.joint_names
         else:
             gripper_joint_name = GRIPPER_JOINT
